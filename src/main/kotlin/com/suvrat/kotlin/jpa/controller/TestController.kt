@@ -18,4 +18,9 @@ class TestController(private var studentRepository: StudentRepository) {
         return if (studentOpt.isNotEmpty()) ResponseEntity.ok(studentOpt) else ResponseEntity.notFound().build()
     }
 
+    @GetMapping("/ex")
+    fun exCheck(): ResponseEntity<Any> {
+        throw Exception("Test")
+    }
+
 }

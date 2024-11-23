@@ -40,4 +40,6 @@ data class Student(
     override fun toString(): String {
         return this::class.simpleName + "(  studentId = $studentId )"
     }
+
+    constructor(studentId: Long?, name: String) : this(studentId, name, null)
 }
