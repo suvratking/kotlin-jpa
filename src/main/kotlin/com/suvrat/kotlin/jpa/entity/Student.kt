@@ -1,11 +1,7 @@
 package com.suvrat.kotlin.jpa.entity
 
-import jakarta.persistence.Column
-import jakarta.persistence.Entity
-import jakarta.persistence.GeneratedValue
-import jakarta.persistence.GenerationType
-import jakarta.persistence.Id
-import jakarta.persistence.Table
+import com.fasterxml.jackson.annotation.JsonIgnore
+import jakarta.persistence.*
 import org.hibernate.proxy.HibernateProxy
 
 @Entity
@@ -17,8 +13,13 @@ data class Student(
     var studentId: Long?,
 
     @Column(name = "STUDENT_NAME")
-    var name: String
+    var name: String,
+
+    @OneToMany(mappedBy = "student", fetch = FetchType.LAZY, targetEntity = Subject::class)
+    @JsonIgnore
+    var subjects: List<Subject>? = mutableListOf()
 ) {
+
     final override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (other == null) return false
@@ -29,7 +30,7 @@ data class Student(
         if (thisEffectiveClass != oEffectiveClass) return false
         other as Student
 
-        return studentId == other.studentId
+        return studentId != null && studentId == other.studentId
     }
 
     final override fun hashCode(): Int =
@@ -39,6 +40,4 @@ data class Student(
     override fun toString(): String {
         return this::class.simpleName + "(  studentId = $studentId )"
     }
-
-    constructor(name: String) : this(null, name)
 }
