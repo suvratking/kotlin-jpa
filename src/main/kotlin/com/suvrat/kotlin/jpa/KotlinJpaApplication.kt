@@ -15,7 +15,7 @@ class KotlinJpaApplication(val testService: TestService): CommandLineRunner {
         println("========== ${Thread.currentThread().name} = PostConstruct ==========")
     }
 
-    override fun run(vararg args: String?) {
+    override fun run(vararg args: String) {
         println("========== Command Line Runner ==========")
         args.forEach { println("Args ===== $it") }
     }
